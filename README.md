@@ -90,9 +90,11 @@ setup/                        setup instructions and check script
 _quarto.yml, index.qmd        tutorial website settings and home page
 ```
 
-## 5. Creator
+## 5. Creator + AI Statement
 
-Jeremy Mikecz, Research Facilitation, Dartmouth Libraries
+Designed by: Jeremy Mikecz, Research Facilitation, Dartmouth Libraries
+Assistance: First drafts of much of the code were produced by an AI coding assistant (Claude Opus 5.5, Dec. 2026) 
+following Jeremy's design and detailed instruction. Jeremy reviewed and revised all code to comply with the tutorials intended pedagogical purpose.
 
 ## 6. License
 
