@@ -1,0 +1,55 @@
+# _brand.yml -------------------------------------------------------------------
+# THE STYLE GUIDE. Edit this one file to change the look of both example apps
+# AND the tutorial website. Save, then re-run the app (or re-render the site).
+#
+# Format: brand.yml (https://posit-dev.github.io/brand-yml/). Shiny (via bslib)
+# and Quarto read it natively; style-guide/brand_helpers.R reads it for charts.
+# -----------------------------------------------------------------------------
+
+meta:
+  name: Shiny Dashboards Tutorial
+
+# --- 1. COLORS ---------------------------------------------------------------
+color:
+  # Name your colors once here, then refer to them by name below.
+  palette:
+    forest: "#00693E"     # main brand color (buttons, links, sidebar accents)
+    slate: "#2D3B45"      # dark gray-blue for text
+    mist: "#F5F7F6"       # very light gray for panels
+
+    # Chart colors, one per category (used in order by brand_palette()).
+    # These five were checked to stay distinguishable for colorblind viewers.
+    # If you change them, re-check at https://www.color-blindness.com/coblis-color-blindness-simulator/
+    chart-1: "#C2410C"    # burnt orange
+    chart-2: "#4C9BE8"    # sky blue
+    chart-3: "#6A4CE2"    # violet
+    chart-4: "#00B894"    # teal
+    chart-5: "#9B3D8C"    # plum
+
+  # Roles: which color is used for what. Values can be palette names or hex codes.
+  primary: forest
+  foreground: slate
+  background: "#FFFFFF"
+  light: mist
+
+# --- 2. FONTS ----------------------------------------------------------------
+# Most Google Fonts work (https://fonts.google.com). They are downloaded the
+# first time an app starts, so you need an internet connection that one time.
+# Avoid font names that contain a number (e.g. "Source Sans 3"): web browsers
+# ignore them here and fall back to a default font.
+typography:
+  fonts:
+    - family: Inter
+      source: google
+    - family: Fira Code
+      source: google
+  base:
+    family: Inter
+  headings:
+    family: Inter
+    weight: 600
+  monospace: Fira Code
+
+# --- 3. LOGO (optional) ------------------------------------------------------
+# Put an image in this folder and uncomment the line below.
+# logo: my-logo.png

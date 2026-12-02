@@ -1,0 +1,80 @@
+---
+title: "Step 3: A more advanced dashboard"
+subtitle: "Four interactive techniques you can reuse"
+---
+
+**Time:** about 30 minutes · **Files:** [`03_advanced-dashboard/app.R`](https://github.com/Dartmouth-Libraries/building-shiny-apps/blob/main/03_advanced-dashboard/app.R) and [`03_advanced-dashboard/R/plots.R`](https://github.com/Dartmouth-Libraries/building-shiny-apps/blob/main/03_advanced-dashboard/R/plots.R)
+
+## Run it
+
+Open `03_advanced-dashboard/app.R` and click **Run App** (or run `shiny::runApp("03_advanced-dashboard")`). Make the window wide. Then try:
+
+- Untick a continent. Every number, chart and table updates.
+- Press the ▶ under the year slider to animate 1952–2007.
+- Click a bubble. That country is added to the trend chart on the right. Click it again to remove it.
+- Open the **Data** tab, search for a country, and click **Download CSV**.
+
+## How the files are organized
+
+| File | What's in it |
+|---|---|
+| `app.R` | Settings, data loading, the page layout (UI), and the server logic |
+| `R/plots.R` | Functions that draw the charts and compute the headline numbers |
+| `style-guide/_brand.yml` | Colors and fonts (shared with every app in this repo) |
+
+Shiny loads anything in an app's `R/` folder automatically. Putting chart code there keeps `app.R` short enough to read in one sitting, and lets you test a chart in the Console without starting the app.
+
+## The four techniques
+
+The code comments are labelled **A** to **D** to match these sections. Search `app.R` for `# A.` and so on.
+
+### A. Shared filters and an animated slider
+
+Every output reads from **one** reactive, `year_data()`. Change a filter, and the data is filtered once, then shared by every chart, box and table.
+
+```r
+year_data <- reactive({
+  req(input$continents)   # wait if no continent is ticked, instead of erroring
+  gapminder |> filter(continent %in% input$continents, year == input$year)
+})
+```
+
+- `animate = animationOptions(...)` on `sliderInput()` adds the ▶ play button.
+- The bubble chart uses **fixed axes** (`x_limits`, `y_limits`), so during the animation the bubbles move instead of the axes jumping.
+- `observeEvent(input$continents, ...)` with `updateSelectizeInput()` keeps the country list in step with the continent filter. This is how one input can change another.
+
+### B. Value boxes
+
+`value_box()` (from **bslib**) shows a big headline number. Each one holds a `textOutput()`, and the server fills them from `summarise_kpis()` in `R/plots.R`. To add a box, add a `value_box()` to the UI, a number to `summarise_kpis()`, and a `renderText()` to the server.
+
+### C. Linked charts (click one chart to change another)
+
+1. The bubble chart is made in ggplot2 and turned into an interactive chart with `ggplotly()`. Hover shows a tooltip built from the `text` aesthetic.
+2. Each bubble carries its country name in `customdata`, and the chart has a `source = "bubble"` ID.
+3. In the server, `event_data("plotly_click", source = "bubble")` returns what was clicked. The app adds or removes that country from the `countries` input.
+4. The trend chart depends on `input$countries`, so it redraws by itself.
+
+The click doesn't talk to the trend chart directly. It changes an **input**, and reactivity does the rest. This keeps the sidebar selection and the clicks in sync for free.
+
+### D. Tabs, a searchable table, and a download
+
+- `navset_card_tab()` + `nav_panel()` create the **Explore** and **Data** tabs.
+- `DT::datatable()` gives search, sort and paging with no extra code. `formatRound()` and `formatCurrency()` tidy the numbers.
+- `downloadButton()` (UI) + `downloadHandler()` (server) write the currently filtered data to a CSV.
+
+## Design choices worth copying
+
+- **Color follows the category.** `brand_palette(continents)` gives each continent a fixed color, built from *all* continents, so Asia stays violet even when Africa is hidden.
+- **Labels, not just a legend.** The trend chart names each line at its end.
+- **Overview first, then detail.** Headline numbers on top, the big picture in the bubble chart, details on click and in the table.
+- **A table view.** The Data tab gives exact values and helps anyone who can't tell colors apart.
+
+## Make it yours (optional)
+
+Try one or two of these. Each needs a change in only one or two places.
+
+- Change `default_countries` or `default_year` at the top of `app.R`.
+- Add a radio button that switches the trend chart from life expectancy to GDP per person. (Hint: pass the column name into `plot_trends()` and use `.data[[...]]`.)
+- Add a fifth value box showing the country with the highest life expectancy.
+
+**Next:** [Step 4: Customize the style guide](../style-guide/style-guide.qmd)

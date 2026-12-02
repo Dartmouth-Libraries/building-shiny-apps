@@ -1,0 +1,81 @@
+---
+title: "Step 4: Customize the style guide"
+subtitle: "Change one file, restyle everything"
+---
+
+**Time:** about 15 minutes · **Files:** [`style-guide/_brand.yml`](https://github.com/Dartmouth-Libraries/building-shiny-apps/blob/main/style-guide/_brand.yml) and [`style-guide/brand_helpers.R`](https://github.com/Dartmouth-Libraries/building-shiny-apps/blob/main/style-guide/brand_helpers.R)
+
+## What's in this folder
+
+| File | What it does | Do you edit it? |
+|---|---|---|
+| `_brand.yml` | Colors, fonts and (optionally) a logo, in one plain-text file | **Yes**, this is the style guide |
+| `brand_helpers.R` | Reads `_brand.yml` and makes charts match | Rarely |
+| `style-guide.qmd` | This page | No |
+
+`_brand.yml` uses the [brand.yml](https://posit-dev.github.io/brand-yml/) format, which Shiny and Quarto both understand. The same file styles both example apps **and** this website.
+
+## How it is applied
+
+In an app, two lines connect everything to the style guide:
+
+```r
+source(here("style-guide", "brand_helpers.R"))           # chart helpers
+
+ui <- page_sidebar(
+  theme = bs_theme(brand = here("style-guide", "_brand.yml")),  # page colors + fonts
+  ...
+```
+
+Then charts use the helpers:
+
+| Helper | Use it for |
+|---|---|
+| `theme_brand()` | `+ theme_brand()` on any ggplot |
+| `brand_color("primary")` | one color by name, e.g. `geom_point(color = brand_color("primary"))` |
+| `brand_palette(categories)` | one fixed color per category, for `scale_color_manual(values = ...)` |
+| `brand_plotly(p)` | brand fonts and hover style on a plotly chart |
+
+## The current palette
+
+This preview is drawn from `_brand.yml` each time the site is built:
+
+```{r}
+#| echo: false
+#| fig-height: 1.5
+#| fig-width: 6.5
+library(ggplot2)
+source(here::here("style-guide", "brand_helpers.R"))
+
+brand <- read_brand()
+swatches <- data.frame(name = names(brand$color$palette),
+                       hex = unlist(brand$color$palette))
+swatches$name <- factor(swatches$name, levels = swatches$name)
+
+ggplot(swatches, aes(name, 1, fill = hex)) +
+  geom_tile(color = "white", linewidth = 2) +
+  geom_text(aes(label = paste0(name, "\n", hex)), y = 0.2, size = 3,
+            color = brand_color("foreground"), vjust = 1) +
+  scale_fill_identity() +
+  coord_cartesian(ylim = c(-0.5, 1.5), clip = "off") +
+  theme_void()
+```
+
+## Try it: restyle the dashboard in 3 minutes
+
+1. Open `style-guide/_brand.yml`.
+2. Change the main color. Find `forest: "#00693E"` and replace the code, e.g. with `"#1F4E79"` (navy). Any hex code works; pick one at [htmlcolorcodes.com](https://htmlcolorcodes.com/).
+3. Change the font. Replace `Inter` (all three places) with another [Google Font](https://fonts.google.com), e.g. `Lato` or `Merriweather`.
+4. Save and re-run `03_advanced-dashboard/app.R`. The sidebar, buttons, tabs, value boxes and chart text all change.
+
+To make a **second theme** without losing the first, copy `_brand.yml` to a new name (e.g. `_brand-navy.yml`) and change the file name in the `bs_theme(brand = ...)` line.
+
+## Tips for good-looking, readable dashboards
+
+- **One main color.** Use `primary` for interactive things (buttons, links, selected tabs). Keep everything else neutral.
+- **Check contrast.** Text must stand out from its background. Test pairs at [webaim.org/resources/contrastchecker](https://webaim.org/resources/contrastchecker/). Aim for at least 4.5 : 1.
+- **Chart colors are for categories, not decoration.** The five `chart-` colors were chosen to stay distinguishable for colorblind viewers. If you replace them, check the new set with a simulator such as [Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/).
+- **More categories than colors?** Group small ones into "Other" rather than adding many colors. `brand_palette()` stops with a clear message if you run out.
+- **Avoid font names with numbers** (like "Source Sans 3"). Browsers ignore them in this setup and fall back to a default font.
+
+**Next:** [Step 5: Build your own dashboard with AI](../04_build-your-own-with-ai/04_prompting-guide.qmd)

@@ -2,7 +2,7 @@
 # This script checks that your R environment is properly configured
 # for this course/workshop.
 #
-# Run this entire script after completing the setup instructions in SETUP.md
+# Run this entire script after completing the setup instructions in setup/setup.qmd
 # If all checks pass, you're ready to start!
 
 # Clear environment
@@ -48,7 +48,7 @@ suppressPackageStartupMessages({
     
     # Check working directory / project ----
     cat("\nChecking project structure...\n")
-    expected_folders <- c("resources", "setup")
+    expected_folders <- c("setup", "data", "style-guide", "02_first-app", "03_advanced-dashboard")
     
     for (folder in expected_folders) {
         if (dir.exists(folder)) {
@@ -120,17 +120,22 @@ suppressPackageStartupMessages({
     
     # Modify this list based on your course requirements
     required_packages <- c(
-        "tidyverse",    # Data manipulation and visualization
-        "rmarkdown",    # For rendering lessons
-        "knitr",        # For document generation
-        "here"          # For file path management
+        "shiny",        # The app framework
+        "bslib",        # Page layouts and the style guide (brand.yml)
+        "brand.yml",    # Lets bslib read style-guide/_brand.yml
+        "dplyr",        # Data manipulation
+        "ggplot2",      # Charts
+        "plotly",       # Interactive charts
+        "DT",           # Interactive tables
+        "here",         # For file path management
+        "yaml",         # Reads the style guide for chart helpers
+        "knitr",        # For rendering the tutorial pages
+        "rmarkdown"     # For rendering the tutorial pages
     )
-    
+
     # Optional packages (nice to have but not critical)
     optional_packages <- c(
-        "devtools",     # Development tools
-        "usethis",      # Project setup helpers
-        "testthat"      # Testing (for advanced courses)
+        "gapminder"     # Only needed to re-create data/raw/gapminder.csv
     )
     
     missing_required <- character(0)
@@ -238,8 +243,7 @@ suppressPackageStartupMessages({
         cat("You're ready to start the course!\n")
         cat("Next steps:\n")
         cat("  1. Review the README.md for course information\n")
-        cat("  2. Check the course schedule\n")
-        cat("  3. Start with lessons/lesson-01/\n\n")
+        cat("  2. Start with the slides in 01_intro/\n\n")
         
         if (length(missing_optional) > 0) {
             cat("Optional: Install additional packages for enhanced functionality:\n")
@@ -256,9 +260,8 @@ suppressPackageStartupMessages({
     }
     
     cat("If you encounter any issues:\n")
-    cat("  1. See SETUP.md for detailed troubleshooting\n")
-    cat("  2. Check the course discussion forum\n")
-    cat("  3. Contact the instructor\n\n")
+    cat("  1. See setup/setup.qmd for detailed troubleshooting\n")
+    cat("  2. Contact the instructor\n\n")
     
     cat("========================================\n\n")
     

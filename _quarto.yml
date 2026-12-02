@@ -1,0 +1,46 @@
+# _quarto.yml ------------------------------------------------------------------
+# Builds the tutorial website. Render it from the project folder with:
+#   quarto render          (output goes to _site/; open _site/index.html)
+# The site uses the same style guide as the apps: style-guide/_brand.yml
+# -----------------------------------------------------------------------------
+
+project:
+  type: website
+  # Only these pages become part of the site (so template files are skipped)
+  render:
+    - index.qmd
+    - setup/setup.qmd
+    - 01_intro/01_intro-slides.qmd
+    - 02_first-app/02_first-app-guide.qmd
+    - 03_advanced-dashboard/03_advanced-dashboard-guide.qmd
+    - style-guide/style-guide.qmd
+    - 04_build-your-own-with-ai/04_prompting-guide.qmd
+
+website:
+  title: "Shiny Dashboards"
+  repo-url: https://github.com/Dartmouth-Libraries/building-shiny-apps
+  repo-actions: [source, issue]
+  page-navigation: true   # "next / previous" links at the bottom of each page
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - text: "Start here"
+        href: index.qmd
+      - setup/setup.qmd
+      - text: "Step 1: Intro slides"
+        href: 01_intro/01_intro-slides.qmd
+      - 02_first-app/02_first-app-guide.qmd
+      - 03_advanced-dashboard/03_advanced-dashboard-guide.qmd
+      - style-guide/style-guide.qmd
+      - 04_build-your-own-with-ai/04_prompting-guide.qmd
+
+brand: style-guide/_brand.yml
+
+format:
+  html:
+    toc: true
+    code-copy: true
+
+execute:
+  freeze: auto   # only re-run R code on a page when that page changes

@@ -1,0 +1,38 @@
+---
+title: "Visualization Dashboards with R Shiny"
+subtitle: "A short, step-by-step tutorial for R users who want to build interactive dashboards, with help from AI"
+toc: false
+---
+
+By the end you will have built, styled and checked an interactive dashboard from **your own data**.
+
+**You need:** basic R (reading a CSV, `dplyr::filter()`, a simple `ggplot()`), R 4.4+, and RStudio. No web development experience.
+
+**Time:** about 3 hours, plus time with your own data.
+
+## The steps
+
+| Step | What you'll do | Time |
+|---|---|---|
+| [0. Setup](setup/setup.qmd) | Install the packages and check that everything works | 15 min |
+| [1. Intro slides](01_intro/01_intro-slides.qmd) | What dashboards are for, and how Shiny works | 15 min |
+| [2. Your first Shiny app](02_first-app/02_first-app-guide.qmd) | Run a small app, then change it five ways | 30 min |
+| [3. A more advanced dashboard](03_advanced-dashboard/03_advanced-dashboard-guide.qmd) | Filters, linked charts, value boxes, tabs, downloads | 30 min |
+| [4. Customize the style guide](style-guide/style-guide.qmd) | Restyle everything by editing one file | 15 min |
+| [5. Build your own with AI](04_build-your-own-with-ai/04_prompting-guide.qmd) | Use a prompt template to build a dashboard from your data | 1–2 hrs |
+
+## What's in the project folder
+
+```
+data/raw/                     the example data (Gapminder); put your own CSV here too
+01_intro/                     intro slides
+02_first-app/                 a small, heavily commented app + guide
+03_advanced-dashboard/        a fuller dashboard (app.R, R/plots.R) + guide
+style-guide/                  _brand.yml (colors, fonts) + chart helpers + guide
+04_build-your-own-with-ai/    prompting guide, prompt template, filled-in example
+setup/                        setup instructions and a check script
+```
+
+## About the data
+
+The examples use [Gapminder](https://www.gapminder.org/data/) data: life expectancy, population and GDP per person for 142 countries, every five years from 1952 to 2007. It is distributed in the [gapminder R package](https://cran.r-project.org/package=gapminder).

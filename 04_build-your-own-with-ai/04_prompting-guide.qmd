@@ -1,0 +1,93 @@
+---
+title: "Step 5: Build your own dashboard with AI"
+subtitle: "Give the AI enough context, build in small steps, check the result"
+---
+
+**Time:** 1–2 hours with your own data · **Files:** [`prompt-template.md`](https://github.com/Dartmouth-Libraries/building-shiny-apps/blob/main/04_build-your-own-with-ai/prompt-template.md) and [`prompt-example.md`](https://github.com/Dartmouth-Libraries/building-shiny-apps/blob/main/04_build-your-own-with-ai/prompt-example.md)
+
+These instructions work with any AI chat assistant (Claude, ChatGPT, Copilot Chat, Gemini...) and with coding assistants built into an editor.
+
+## Before you start
+
+1. **Put your data in the project.** Save it as a CSV in `data/raw/` (e.g. `data/raw/my_data.csv`). Don't edit that file afterwards. If it needs cleaning, do that in a separate script and save the result to `data/processed/`.
+2. **Describe your data** in the Console:
+
+   ```r
+   my_data <- read.csv(here::here("data", "raw", "my_data.csv"))
+   dplyr::glimpse(my_data)
+   colSums(is.na(my_data))   # missing values per column
+   ```
+
+   You'll paste the `glimpse()` output into the prompt. It shows column names, types and a few values. That is usually all the AI needs.
+3. **Decide 2–3 questions** the dashboard should answer, and who it's for. This matters more than any technical detail.
+
+::: {.callout-warning title="Protect sensitive data"}
+Share the **description** of your data (`glimpse()`), not the data itself. Never paste personal, confidential or restricted data (names, IDs, health or student records) into an AI tool unless your institution has approved that tool for that kind of data.
+:::
+
+## Write the first prompt
+
+Open [`prompt-template.md`](https://github.com/Dartmouth-Libraries/building-shiny-apps/blob/main/04_build-your-own-with-ai/prompt-template.md), fill in the `[BRACKETED]` parts, and attach the four reference files it lists. See [`prompt-example.md`](https://github.com/Dartmouth-Libraries/building-shiny-apps/blob/main/04_build-your-own-with-ai/prompt-example.md) for a filled-in version.
+
+Why the template works:
+
+| Part of the prompt | Why it helps |
+|---|---|
+| Your skill level | The AI explains at the right level and avoids clever tricks |
+| `glimpse()` output | It uses your real column names and types instead of guessing |
+| Audience and questions | It picks sensible charts instead of "one of everything" |
+| Reference files | It copies a structure you already understand, and your style guide |
+| "Ask before adding packages" | Keeps your project's package list (renv) under control |
+| "Tell me your assumptions" | Surfaces guesses (like how missing values were handled) you need to check |
+
+## Build in small steps
+
+Don't ask for everything at once. A good order:
+
+1. **Layout and one chart.** Get it running.
+2. **Filters**, then check that the chart responds.
+3. **Value boxes.**
+4. **Extra interactivity** (linked charts, clicks).
+5. **Data tab and download.**
+
+After each step: save, run, and look. Commit working versions with git so you can go back.
+
+Follow-up prompts that work well:
+
+- *"That works. Now add a value box showing [X]. Change only what's needed and tell me which lines changed."*
+- *"Explain what `[a line or function you don't understand]` does, in plain language."*
+- *"The chart is hard to read because [reason]. Suggest two alternatives."*
+
+## When something breaks
+
+Paste this, filled in:
+
+```
+The app fails with this error:
+
+[PASTE THE FULL ERROR FROM THE R CONSOLE]
+
+It happens when I [start the app / pick X in the dropdown / click Y].
+Here is the current code: [ATTACH app.R AND R/plots.R]
+
+Explain the cause in one or two sentences, then give me the smallest fix.
+```
+
+If the same fix fails twice, start a new chat with your current code and a fresh description of the problem. Long chats drift.
+
+## Check the AI's work
+
+AI-written code often **runs** but is **wrong** in quiet ways. Before you share your dashboard:
+
+- [ ] **It runs** from a fresh R session (*Session → Restart R*, then *Run App*).
+- [ ] **The numbers are right.** Pick one value box or chart point and calculate it yourself in the Console with dplyr.
+- [ ] **Filters do what they say.** Select one category. Do the row counts in the Data tab match `filter()` in the Console?
+- [ ] **Missing values** are handled the way you chose, and you know how many rows were affected.
+- [ ] **No made-up columns or packages.** Every column name exists in `glimpse()`, and every `library()` is one you installed.
+- [ ] **Labels make sense** to your audience (units, no raw column names like `gdpPercap`).
+- [ ] **Style guide applied:** `bs_theme(brand = ...)` in the UI, `theme_brand()` on charts.
+- [ ] **New packages recorded:** if you installed any, run `renv::snapshot()`.
+
+## You're done
+
+You now have a working dashboard built from your own data, styled your way, and checked. To share it, see the *Sharing a finished app* slide in [Step 1](../01_intro/01_intro-slides.qmd).

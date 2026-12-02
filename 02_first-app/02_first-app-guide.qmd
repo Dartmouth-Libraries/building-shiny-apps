@@ -1,0 +1,157 @@
+---
+title: "Step 2: Your first Shiny app"
+subtitle: "Run a small app, then change it five ways"
+---
+
+**Time:** about 30 minutes · **File:** [`02_first-app/app.R`](https://github.com/Dartmouth-Libraries/building-shiny-apps/blob/main/02_first-app/app.R)
+
+## Run it
+
+1. Open the project in RStudio (double-click `building-shiny-apps.Rproj`).
+2. Open `02_first-app/app.R`.
+3. Click **Run App** at the top right of the editor. (Or type `shiny::runApp("02_first-app")` in the Console.)
+
+A window opens with a sidebar and a chart. Change the continent or year and the chart updates. To stop the app, close the window or press **Esc** in the Console.
+
+## How it fits together
+
+Open `app.R` and read it top to bottom. The comments explain each part. The big idea is the flow from **inputs** to **outputs**:
+
+```{mermaid}
+flowchart LR
+  A["input$continent"] --> C["filtered_data()<br/>(reactive)"]
+  B["input$year"] --> C
+  C --> D["output$scatter<br/>(renderPlot)"]
+```
+
+- **Inputs** (in the UI) have an ID, like `"continent"`. The server reads them as `input$continent`.
+- A **reactive** (`filtered_data()`) recalculates by itself whenever an input it uses changes.
+- An **output** (`output$scatter`) is filled by a `render*()` function and shown in a matching `*Output()` slot in the UI.
+
+You never tell Shiny "redraw now". It tracks which outputs depend on which inputs and updates only what changed. This is called **reactivity**.
+
+## Try it: change the app
+
+Do these in order. After each change, save and click **Run App** again (or **Reload App**). Each one has a solution you can expand if you get stuck.
+
+::: {.callout-tip}
+If the app shows an error, read the **Console**. The message usually names the line. The most common mistake is a missing or extra comma between UI elements.
+:::
+
+### 1. Change the title and default year
+
+Find the settings near the top of `app.R` and change `app_title` and `default_year` (try `1952`).
+
+*Why it's at the top:* settings you may change belong in one place, not buried in code.
+
+### 2. Let the user pick what goes on the y-axis
+
+Add a dropdown to the sidebar, then use its value in the chart.
+
+::: {.callout-note collapse="true" title="Solution"}
+In the UI, inside `sidebar(...)`, add a comma after the `sliderInput(...)` and then:
+
+```r
+selectInput("y_var", "Y axis",
+            choices = c("Life expectancy" = "lifeExp", "Population" = "pop"))
+```
+
+In the server, change the `aes()` line so it uses the chosen column, and update the label:
+
+```r
+ggplot(filtered_data(), aes(x = gdpPercap, y = .data[[input$y_var]])) +
+  ...
+  labs(x = "GDP per person (US$, log scale)", y = input$y_var) +
+```
+
+`.data[[input$y_var]]` means "the column whose name is stored in `input$y_var`".
+:::
+
+### 3. Add a checkbox to switch the log scale on and off
+
+::: {.callout-note collapse="true" title="Solution"}
+In the sidebar add:
+
+```r
+checkboxInput("log_x", "Log scale for GDP", value = TRUE)
+```
+
+In the server, build the chart in steps so you can add the scale conditionally:
+
+```r
+output$scatter <- renderPlot({
+  p <- ggplot(filtered_data(), aes(x = gdpPercap, y = lifeExp)) +
+    geom_point(size = 3, alpha = 0.7, color = "steelblue") +
+    labs(x = "GDP per person (US$)", y = "Life expectancy (years)") +
+    theme_minimal(base_size = 14)
+
+  if (input$log_x) p <- p + scale_x_log10(labels = scales::label_dollar(accuracy = 1))
+  p
+})
+```
+:::
+
+### 4. Add a table of the top 10 countries
+
+A second output: one new slot in the UI, one new `render*()` in the server.
+
+::: {.callout-note collapse="true" title="Solution"}
+In the UI, after the first `card(...)`, add a comma and:
+
+```r
+card(
+  card_header("Top 10 by life expectancy"),
+  tableOutput("top_table")
+)
+```
+
+In the server, add:
+
+```r
+output$top_table <- renderTable({
+  filtered_data() |>
+    arrange(desc(lifeExp)) |>
+    head(10) |>
+    select(country, lifeExp, gdpPercap)
+})
+```
+
+Notice both outputs use the same `filtered_data()`. The filtering runs once and both outputs share it.
+:::
+
+### 5. Apply the style guide
+
+Two small changes give the app the tutorial's colors and fonts. (You'll learn to customize the style guide in [Step 4](../style-guide/style-guide.qmd).)
+
+::: {.callout-note collapse="true" title="Solution"}
+In the Setup section, below the `library()` lines, load the chart helpers:
+
+```r
+source(here("style-guide", "brand_helpers.R"))
+```
+
+In the UI, add a `theme` line to `page_sidebar()`:
+
+```r
+ui <- page_sidebar(
+  title = app_title,
+  theme = bs_theme(brand = here("style-guide", "_brand.yml")),
+  ...
+```
+
+In the chart, swap the hard-coded color and theme for the brand ones:
+
+```r
+geom_point(size = 3, alpha = 0.7, color = brand_color("primary")) +
+...
+theme_brand()
+```
+:::
+
+## What you learned
+
+- A Shiny app = **UI** + **server** + `shinyApp()`.
+- Inputs → reactives → outputs. Shiny updates only what depends on what changed.
+- Adding a feature usually means one change in the UI and one in the server.
+
+**Next:** [Step 3: A more advanced dashboard](../03_advanced-dashboard/03_advanced-dashboard-guide.qmd)

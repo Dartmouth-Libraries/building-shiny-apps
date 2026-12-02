@@ -1,0 +1,125 @@
+---
+title: "Visualization Dashboards with R Shiny"
+subtitle: "Step 1: What dashboards are, and how Shiny builds them"
+author: "Jeremy Mikecz"
+institute: "Research Facilitation, Dartmouth Libraries"
+format:
+  revealjs:
+    slide-number: true
+    navigation-mode: linear
+    preview-links: auto
+---
+
+# Dashboards
+
+## What is a dashboard?
+
+A single screen that answers a few questions about some data, and lets the viewer **explore** the answer.
+
+- **Static report:** the author picks the view. Everyone sees the same charts.
+- **Dashboard:** the viewer picks the view. Filters, sliders and clicks change what is shown.
+
+::: {.notes}
+Examples: a library's circulation dashboard, a COVID case tracker, a course enrollment explorer.
+:::
+
+## When is a dashboard worth it?
+
+**Yes** when:
+
+- Different people want different slices (by department, year, region...)
+- The data updates and the same questions get asked again
+- Exploring is the point ("what happens if I look at only X?")
+
+**Probably not** when there is **one** story to tell. A static chart or report is faster to build and easier to read.
+
+## Five principles of a good dashboard {.smaller}
+
+1. **Know the audience.** Who opens it, and what do they need to decide?
+2. **Answer 2–3 questions,** not every question.
+3. **Overview first, then detail.** Headline numbers → main chart → table.
+4. **Consistent style.** One main color, one font, colors that mean something.
+5. **Show exact values somewhere.** A table or tooltips, so color isn't the only clue.
+
+# Shiny
+
+## What is Shiny?
+
+An R package for building interactive web pages **in R**. No HTML or JavaScript needed.
+
+- Runs your R code live, in response to what the viewer does
+- Opens in a web browser, on your computer or on a server
+- Uses the R you already know: **dplyr (tidyverse)** to filter, **ggplot2** to plot
+
+## Every Shiny app has three parts
+
+```r
+library(shiny)
+
+ui <- page_sidebar(...)                    # 1. what the page looks like
+
+server <- function(input, output, session) {
+  ...                                      # 2. R code that turns inputs into outputs
+}
+
+shinyApp(ui, server)                       # 3. join them and run
+```
+
+## Inputs → reactives → outputs {.smaller}
+
+```{mermaid}
+flowchart LR
+  A["Input<br/>(dropdown, slider)"] --> B["Reactive<br/>(filtered data)"]
+  B --> C["Output<br/>(chart)"]
+  B --> D["Output<br/>(table)"]
+```
+
+- **Inputs** are read in the server as `input$name`.
+- **Reactives** recalculate by themselves when an input they use changes.
+- **Outputs** are filled by `render*()` functions.
+
+You never say "redraw now". Shiny tracks what depends on what. This is **reactivity**.
+
+## The toolkit used in this tutorial
+
+| Package | Job |
+|---|---|
+| **shiny** | the app framework |
+| **bslib** | modern layouts: sidebars, cards, value boxes, tabs |
+| **ggplot2** + **plotly** | charts, then hover / zoom / click |
+| **DT** | searchable, sortable tables |
+| **brand.yml** | one style file for colors and fonts |
+
+## Sharing a finished app
+
+- **Your own computer:** click *Run App*. Only you can see it.
+- **[shinyapps.io](https://www.shinyapps.io):** free tier, publish from RStudio with one click.
+- **Posit Connect:** if your institution runs one.
+- **Shinylive:** runs entirely in the browser, no server (some packages unsupported).
+
+# This tutorial
+
+## Roadmap {.smaller}
+
+| Step | You will... |
+|---|---|
+| 0. Setup | install the packages |
+| 1. Intro | *(you are here)* |
+| 2. First app | run a ~60-line app and change it five ways |
+| 3. Advanced dashboard | explore filters, linked charts, value boxes, tabs, downloads |
+| 4. Style guide | restyle everything by editing one file |
+| 5. Build your own with AI | use a prompt template to build a dashboard from **your** data |
+
+## Where AI fits
+
+AI coding assistants are good at writing Shiny code **if you tell them enough**:
+
+- what your data looks like
+- who the dashboard is for and what questions it answers
+- which patterns and style to follow (this repo gives you both)
+
+You still need to **run it, read it, and check the numbers.** Steps 2–4 give you enough Shiny to do that.
+
+## Let's start
+
+Open **Step 2: Your first Shiny app**.
