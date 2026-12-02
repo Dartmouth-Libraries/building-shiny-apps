@@ -19,7 +19,7 @@ A single screen that answers a few questions about some data, and lets the viewe
 - **Static report:** the author picks the view. Everyone sees the same charts.
 - **Dashboard:** the viewer picks the view. Filters, sliders and clicks change what is shown.
 
-::: {.notes}
+::: notes
 Examples: a library's circulation dashboard, a COVID case tracker, a course enrollment explorer.
 :::
 
@@ -35,11 +35,11 @@ Examples: a library's circulation dashboard, a COVID case tracker, a course enro
 
 ## Five principles of a good dashboard {.smaller}
 
-1. **Know the audience.** Who opens it, and what do they need to decide?
-2. **Answer 2–3 questions,** not every question.
-3. **Overview first, then detail.** Headline numbers → main chart → table.
-4. **Consistent style.** One main color, one font, colors that mean something.
-5. **Show exact values somewhere.** A table or tooltips, so color isn't the only clue.
+1.  **Know the audience.** Who opens it, and what do they need to decide?
+2.  **Answer 2–3 questions,** not every question.
+3.  **Overview first, then detail.** Headline numbers → main chart → table.
+4.  **Consistent style.** One main color, one font, colors that mean something.
+5.  **Show exact values somewhere.** A table or tooltips, so color isn't the only clue.
 
 # Shiny
 
@@ -53,7 +53,7 @@ An R package for building interactive web pages **in R**. No HTML or JavaScript 
 
 ## Every Shiny app has three parts
 
-```r
+``` r
 library(shiny)
 
 ui <- page_sidebar(...)                    # 1. what the page looks like
@@ -83,7 +83,7 @@ You never say "redraw now". Shiny tracks what depends on what. This is **reactiv
 ## The toolkit used in this tutorial
 
 | Package | Job |
-|---|---|
+|----|----|
 | **shiny** | the app framework |
 | **bslib** | modern layouts: sidebars, cards, value boxes, tabs |
 | **ggplot2** + **plotly** | charts, then hover / zoom / click |
@@ -93,7 +93,7 @@ You never say "redraw now". Shiny tracks what depends on what. This is **reactiv
 ## Sharing a finished app
 
 - **Your own computer:** click *Run App*. Only you can see it.
-- **[shinyapps.io](https://www.shinyapps.io):** free tier, publish from RStudio with one click.
+- [**shinyapps.io**](https://www.shinyapps.io)**:** free tier, publish from RStudio with one click.
 - **Posit Connect:** if your institution runs one.
 - **Shinylive:** runs entirely in the browser, no server (some packages unsupported).
 
@@ -102,13 +102,13 @@ You never say "redraw now". Shiny tracks what depends on what. This is **reactiv
 ## Roadmap {.smaller}
 
 | Step | You will... |
-|---|---|
-| 0. Setup | install the packages |
-| 1. Intro | *(you are here)* |
-| 2. First app | run a ~60-line app and change it five ways |
-| 3. Advanced dashboard | explore filters, linked charts, value boxes, tabs, downloads |
-| 4. Style guide | restyle everything by editing one file |
-| 5. Build your own with AI | use a prompt template to build a dashboard from **your** data |
+|----|----|
+| 0\. Setup | install the packages |
+| 1\. Intro | *(you are here)* |
+| 2\. First app | run a \~60-line app and change it five ways |
+| 3\. Advanced dashboard | explore filters, linked charts, value boxes, tabs, downloads |
+| 4\. Style guide | restyle everything by editing one file |
+| 5\. Build your own with AI | use a prompt template to build a dashboard from **your** data |
 
 ## Where AI fits
 

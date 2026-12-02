@@ -24,7 +24,8 @@ library(here)     # file paths that work on any computer
 # Settings you may want to change live here, at the top, in one place
 data_file    <- here("data", "raw", "gapminder.csv")
 app_title    <- "Gapminder: Wealth and Health"
-default_year <- 2007
+default_year <- 2007   # Gapminder data comes in 5 year increments: 
+                        ## 1952, 1957 .... 2002, 2007
 
 
 # Load data -------------------------------------------------------------------

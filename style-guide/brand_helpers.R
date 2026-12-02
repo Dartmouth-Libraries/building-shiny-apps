@@ -34,6 +34,7 @@ read_brand <- function(path = brand_file) {
 #' @param brand The style guide, as returned by read_brand().
 #' @return A hex color code such as "#00693E".
 brand_color <- function(name, brand = read_brand()) {
+  name <- gsub("-", "_", name)  # accept "chart-1" (as in the file) or "chart_1"
   value <- brand$color[[name]] %||% brand$color$palette[[name]]
   if (is.null(value)) stop("No color called '", name, "' in _brand.yml")
   value
