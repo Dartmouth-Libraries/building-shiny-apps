@@ -1,0 +1,462 @@
+[
+  {
+    "objectID": "04_build-your-own-with-ai/04_prompting-guide.html",
+    "href": "04_build-your-own-with-ai/04_prompting-guide.html",
+    "title": "Step 5: Build your own dashboard with AI",
+    "section": "",
+    "text": "Time: 1–2 hours with your own data · Files: prompt-template.md and prompt-example.md\nThese instructions work with any AI chat assistant (Claude, ChatGPT, Copilot Chat, Gemini…) and with coding assistants built into an editor.",
+    "crumbs": [
+      "Step 5: Build your own dashboard with AI"
+    ]
+  },
+  {
+    "objectID": "04_build-your-own-with-ai/04_prompting-guide.html#before-you-start",
+    "href": "04_build-your-own-with-ai/04_prompting-guide.html#before-you-start",
+    "title": "Step 5: Build your own dashboard with AI",
+    "section": "Before you start",
+    "text": "Before you start\n\nPut your data in the project. Save it as a CSV in data/raw/ (e.g. data/raw/my_data.csv). Don’t edit that file afterwards. If it needs cleaning, do that in a separate script and save the result to data/processed/.\nDescribe your data in the Console:\nmy_data &lt;- read.csv(here::here(\"data\", \"raw\", \"my_data.csv\"))\ndplyr::glimpse(my_data)\ncolSums(is.na(my_data))   # missing values per column\nYou’ll paste the glimpse() output into the prompt. It shows column names, types and a few values. That is usually all the AI needs.\nDecide 2–3 questions the dashboard should answer, and who it’s for. This matters more than any technical detail.\n\n\n\n\n\n\n\nWarningProtect sensitive data\n\n\n\nShare the description of your data (glimpse()), not the data itself. Never paste personal, confidential or restricted data (names, IDs, health or student records) into an AI tool unless your institution has approved that tool for that kind of data.",
+    "crumbs": [
+      "Step 5: Build your own dashboard with AI"
+    ]
+  },
+  {
+    "objectID": "04_build-your-own-with-ai/04_prompting-guide.html#write-the-first-prompt",
+    "href": "04_build-your-own-with-ai/04_prompting-guide.html#write-the-first-prompt",
+    "title": "Step 5: Build your own dashboard with AI",
+    "section": "Write the first prompt",
+    "text": "Write the first prompt\nOpen prompt-template.md, fill in the [BRACKETED] parts, and attach the four reference files it lists. See prompt-example.md for a filled-in version.\nWhy the template works:\n\n\n\n\n\n\n\nPart of the prompt\nWhy it helps\n\n\n\n\nYour skill level\nThe AI explains at the right level and avoids clever tricks\n\n\nglimpse() output\nIt uses your real column names and types instead of guessing\n\n\nAudience and questions\nIt picks sensible charts instead of “one of everything”\n\n\nReference files\nIt copies a structure you already understand, and your style guide\n\n\n“Ask before adding packages”\nKeeps your project’s package list (renv) under control\n\n\n“Tell me your assumptions”\nSurfaces guesses (like how missing values were handled) you need to check",
+    "crumbs": [
+      "Step 5: Build your own dashboard with AI"
+    ]
+  },
+  {
+    "objectID": "04_build-your-own-with-ai/04_prompting-guide.html#build-in-small-steps",
+    "href": "04_build-your-own-with-ai/04_prompting-guide.html#build-in-small-steps",
+    "title": "Step 5: Build your own dashboard with AI",
+    "section": "Build in small steps",
+    "text": "Build in small steps\nDon’t ask for everything at once. A good order:\n\nLayout and one chart. Get it running.\nFilters, then check that the chart responds.\nValue boxes.\nExtra interactivity (linked charts, clicks).\nData tab and download.\n\nAfter each step: save, run, and look. Commit working versions with git so you can go back.\nFollow-up prompts that work well:\n\n“That works. Now add a value box showing [X]. Change only what’s needed and tell me which lines changed.”\n“Explain what [a line or function you don't understand] does, in plain language.”\n“The chart is hard to read because [reason]. Suggest two alternatives.”",
+    "crumbs": [
+      "Step 5: Build your own dashboard with AI"
+    ]
+  },
+  {
+    "objectID": "04_build-your-own-with-ai/04_prompting-guide.html#when-something-breaks",
+    "href": "04_build-your-own-with-ai/04_prompting-guide.html#when-something-breaks",
+    "title": "Step 5: Build your own dashboard with AI",
+    "section": "When something breaks",
+    "text": "When something breaks\nPaste this, filled in:\nThe app fails with this error:\n\n[PASTE THE FULL ERROR FROM THE R CONSOLE]\n\nIt happens when I [start the app / pick X in the dropdown / click Y].\nHere is the current code: [ATTACH app.R AND R/plots.R]\n\nExplain the cause in one or two sentences, then give me the smallest fix.\nIf the same fix fails twice, start a new chat with your current code and a fresh description of the problem. Long chats drift.",
+    "crumbs": [
+      "Step 5: Build your own dashboard with AI"
+    ]
+  },
+  {
+    "objectID": "04_build-your-own-with-ai/04_prompting-guide.html#check-the-ais-work",
+    "href": "04_build-your-own-with-ai/04_prompting-guide.html#check-the-ais-work",
+    "title": "Step 5: Build your own dashboard with AI",
+    "section": "Check the AI’s work",
+    "text": "Check the AI’s work\nAI-written code often runs but is wrong in quiet ways. Before you share your dashboard:\n\nIt runs from a fresh R session (Session → Restart R, then Run App).\nThe numbers are right. Pick one value box or chart point and calculate it yourself in the Console with dplyr.\nFilters do what they say. Select one category. Do the row counts in the Data tab match filter() in the Console?\nMissing values are handled the way you chose, and you know how many rows were affected.\nNo made-up columns or packages. Every column name exists in glimpse(), and every library() is one you installed.\nLabels make sense to your audience (units, no raw column names like gdpPercap).\nStyle guide applied: bs_theme(brand = ...) in the UI, theme_brand() on charts.\nNew packages recorded: if you installed any, run renv::snapshot().",
+    "crumbs": [
+      "Step 5: Build your own dashboard with AI"
+    ]
+  },
+  {
+    "objectID": "04_build-your-own-with-ai/04_prompting-guide.html#youre-done",
+    "href": "04_build-your-own-with-ai/04_prompting-guide.html#youre-done",
+    "title": "Step 5: Build your own dashboard with AI",
+    "section": "You’re done",
+    "text": "You’re done\nYou now have a working dashboard built from your own data, styled your way, and checked. To share it, see the Sharing a finished app slide in Step 1.",
+    "crumbs": [
+      "Step 5: Build your own dashboard with AI"
+    ]
+  },
+  {
+    "objectID": "03_advanced-dashboard/03_advanced-dashboard-guide.html",
+    "href": "03_advanced-dashboard/03_advanced-dashboard-guide.html",
+    "title": "Step 3: A more advanced dashboard",
+    "section": "",
+    "text": "Time: about 30 minutes · Files: 03_advanced-dashboard/app.R and 03_advanced-dashboard/R/plots.R",
+    "crumbs": [
+      "Step 3: A more advanced dashboard"
+    ]
+  },
+  {
+    "objectID": "03_advanced-dashboard/03_advanced-dashboard-guide.html#run-it",
+    "href": "03_advanced-dashboard/03_advanced-dashboard-guide.html#run-it",
+    "title": "Step 3: A more advanced dashboard",
+    "section": "Run it",
+    "text": "Run it\nOpen 03_advanced-dashboard/app.R and click Run App (or run shiny::runApp(\"03_advanced-dashboard\")). Make the window wide. Then try:\n\nUntick a continent. Every number, chart and table updates.\nPress the ▶ under the year slider to animate 1952–2007.\nClick a bubble. That country is added to the trend chart on the right. Click it again to remove it.\nOpen the Data tab, search for a country, and click Download CSV.",
+    "crumbs": [
+      "Step 3: A more advanced dashboard"
+    ]
+  },
+  {
+    "objectID": "03_advanced-dashboard/03_advanced-dashboard-guide.html#how-the-files-are-organized",
+    "href": "03_advanced-dashboard/03_advanced-dashboard-guide.html#how-the-files-are-organized",
+    "title": "Step 3: A more advanced dashboard",
+    "section": "How the files are organized",
+    "text": "How the files are organized\n\n\n\n\n\n\n\nFile\nWhat’s in it\n\n\n\n\napp.R\nSettings, data loading, the page layout (UI), and the server logic\n\n\nR/plots.R\nFunctions that draw the charts and compute the headline numbers\n\n\nstyle-guide/_brand.yml\nColors and fonts (shared with every app in this repo)\n\n\n\nShiny loads anything in an app’s R/ folder automatically. Putting chart code there keeps app.R short enough to read in one sitting, and lets you test a chart in the Console without starting the app.",
+    "crumbs": [
+      "Step 3: A more advanced dashboard"
+    ]
+  },
+  {
+    "objectID": "03_advanced-dashboard/03_advanced-dashboard-guide.html#the-four-techniques",
+    "href": "03_advanced-dashboard/03_advanced-dashboard-guide.html#the-four-techniques",
+    "title": "Step 3: A more advanced dashboard",
+    "section": "The four techniques",
+    "text": "The four techniques\nThe code comments are labelled A to D to match these sections. Search app.R for # A. and so on.\n\nA. Shared filters and an animated slider\nEvery output reads from one reactive, year_data(). Change a filter, and the data is filtered once, then shared by every chart, box and table.\nyear_data &lt;- reactive({\n  req(input$continents)   # wait if no continent is ticked, instead of erroring\n  gapminder |&gt; filter(continent %in% input$continents, year == input$year)\n})\n\nanimate = animationOptions(...) on sliderInput() adds the ▶ play button.\nThe bubble chart uses fixed axes (x_limits, y_limits), so during the animation the bubbles move instead of the axes jumping.\nobserveEvent(input$continents, ...) with updateSelectizeInput() keeps the country list in step with the continent filter. This is how one input can change another.\n\n\n\nB. Value boxes\nvalue_box() (from bslib) shows a big headline number. Each one holds a textOutput(), and the server fills them from summarise_kpis() in R/plots.R. To add a box, add a value_box() to the UI, a number to summarise_kpis(), and a renderText() to the server.\n\n\nC. Linked charts (click one chart to change another)\n\nThe bubble chart is made in ggplot2 and turned into an interactive chart with ggplotly(). Hover shows a tooltip built from the text aesthetic.\nEach bubble carries its country name in customdata, and the chart has a source = \"bubble\" ID.\nIn the server, event_data(\"plotly_click\", source = \"bubble\") returns what was clicked. The app adds or removes that country from the countries input.\nThe trend chart depends on input$countries, so it redraws by itself.\n\nThe click doesn’t talk to the trend chart directly. It changes an input, and reactivity does the rest. This keeps the sidebar selection and the clicks in sync for free.\n\n\nD. Tabs, a searchable table, and a download\n\nnavset_card_tab() + nav_panel() create the Explore and Data tabs.\nDT::datatable() gives search, sort and paging with no extra code. formatRound() and formatCurrency() tidy the numbers.\ndownloadButton() (UI) + downloadHandler() (server) write the currently filtered data to a CSV.",
+    "crumbs": [
+      "Step 3: A more advanced dashboard"
+    ]
+  },
+  {
+    "objectID": "03_advanced-dashboard/03_advanced-dashboard-guide.html#design-choices-worth-copying",
+    "href": "03_advanced-dashboard/03_advanced-dashboard-guide.html#design-choices-worth-copying",
+    "title": "Step 3: A more advanced dashboard",
+    "section": "Design choices worth copying",
+    "text": "Design choices worth copying\n\nColor follows the category. brand_palette(continents) gives each continent a fixed color, built from all continents, so Asia stays violet even when Africa is hidden.\nLabels, not just a legend. The trend chart names each line at its end.\nOverview first, then detail. Headline numbers on top, the big picture in the bubble chart, details on click and in the table.\nA table view. The Data tab gives exact values and helps anyone who can’t tell colors apart.",
+    "crumbs": [
+      "Step 3: A more advanced dashboard"
+    ]
+  },
+  {
+    "objectID": "03_advanced-dashboard/03_advanced-dashboard-guide.html#make-it-yours-optional",
+    "href": "03_advanced-dashboard/03_advanced-dashboard-guide.html#make-it-yours-optional",
+    "title": "Step 3: A more advanced dashboard",
+    "section": "Make it yours (optional)",
+    "text": "Make it yours (optional)\nTry one or two of these. Each needs a change in only one or two places.\n\nChange default_countries or default_year at the top of app.R.\nAdd a radio button that switches the trend chart from life expectancy to GDP per person. (Hint: pass the column name into plot_trends() and use .data[[...]].)\nAdd a fifth value box showing the country with the highest life expectancy.\n\nNext: Step 4: Customize the style guide",
+    "crumbs": [
+      "Step 3: A more advanced dashboard"
+    ]
+  },
+  {
+    "objectID": "01_intro/01_intro-slides.html#what-is-a-dashboard",
+    "href": "01_intro/01_intro-slides.html#what-is-a-dashboard",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "What is a dashboard?",
+    "text": "What is a dashboard?\nA single screen that answers a few questions about some data, and lets the viewer explore the answer.\n\nStatic report: the author picks the view. Everyone sees the same charts.\nDashboard: the viewer picks the view. Filters, sliders and clicks change what is shown.\n\n\nExamples: a library’s circulation dashboard, a COVID case tracker, a course enrollment explorer.",
+    "crumbs": [
+      "Step 1: Intro slides"
+    ]
+  },
+  {
+    "objectID": "01_intro/01_intro-slides.html#when-is-a-dashboard-worth-it",
+    "href": "01_intro/01_intro-slides.html#when-is-a-dashboard-worth-it",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "When is a dashboard worth it?",
+    "text": "When is a dashboard worth it?\nYes when:\n\nDifferent people want different slices (by department, year, region…)\nThe data updates and the same questions get asked again\nExploring is the point (“what happens if I look at only X?”)\n\nProbably not when there is one story to tell. A static chart or report is faster to build and easier to read.",
+    "crumbs": [
+      "Step 1: Intro slides"
+    ]
+  },
+  {
+    "objectID": "01_intro/01_intro-slides.html#five-principles-of-a-good-dashboard",
+    "href": "01_intro/01_intro-slides.html#five-principles-of-a-good-dashboard",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "Five principles of a good dashboard",
+    "text": "Five principles of a good dashboard\n\nKnow the audience. Who opens it, and what do they need to decide?\nAnswer 2–3 questions, not every question.\nOverview first, then detail. Headline numbers → main chart → table.\nConsistent style. One main color, one font, colors that mean something.\nShow exact values somewhere. A table or tooltips, so color isn’t the only clue.",
+    "crumbs": [
+      "Step 1: Intro slides"
+    ]
+  },
+  {
+    "objectID": "01_intro/01_intro-slides.html#what-is-shiny",
+    "href": "01_intro/01_intro-slides.html#what-is-shiny",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "What is Shiny?",
+    "text": "What is Shiny?\nAn R package for building interactive web pages in R. No HTML or JavaScript needed.\n\nRuns your R code live, in response to what the viewer does\nOpens in a web browser, on your computer or on a server\nUses the R you already know: dplyr (tidyverse) to filter, ggplot2 to plot",
+    "crumbs": [
+      "Step 1: Intro slides"
+    ]
+  },
+  {
+    "objectID": "01_intro/01_intro-slides.html#every-shiny-app-has-three-parts",
+    "href": "01_intro/01_intro-slides.html#every-shiny-app-has-three-parts",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "Every Shiny app has three parts",
+    "text": "Every Shiny app has three parts\nlibrary(shiny)\n\nui &lt;- page_sidebar(...)                    # 1. what the page looks like\n\nserver &lt;- function(input, output, session) {\n  ...                                      # 2. R code that turns inputs into outputs\n}\n\nshinyApp(ui, server)                       # 3. join them and run",
+    "crumbs": [
+      "Step 1: Intro slides"
+    ]
+  },
+  {
+    "objectID": "01_intro/01_intro-slides.html#inputs-reactives-outputs",
+    "href": "01_intro/01_intro-slides.html#inputs-reactives-outputs",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "Inputs → reactives → outputs",
+    "text": "Inputs → reactives → outputs\n\n\n\n\n\nflowchart LR\n  A[\"Input&lt;br/&gt;(dropdown, slider)\"] --&gt; B[\"Reactive&lt;br/&gt;(filtered data)\"]\n  B --&gt; C[\"Output&lt;br/&gt;(chart)\"]\n  B --&gt; D[\"Output&lt;br/&gt;(table)\"]\n\n\n\n\n\n\n\nInputs are read in the server as input$name.\nReactives recalculate by themselves when an input they use changes.\nOutputs are filled by render*() functions.\n\nYou never say “redraw now”. Shiny tracks what depends on what. This is reactivity.",
+    "crumbs": [
+      "Step 1: Intro slides"
+    ]
+  },
+  {
+    "objectID": "01_intro/01_intro-slides.html#the-toolkit-used-in-this-tutorial",
+    "href": "01_intro/01_intro-slides.html#the-toolkit-used-in-this-tutorial",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "The toolkit used in this tutorial",
+    "text": "The toolkit used in this tutorial\n\n\n\nPackage\nJob\n\n\n\n\nshiny\nthe app framework\n\n\nbslib\nmodern layouts: sidebars, cards, value boxes, tabs\n\n\nggplot2 + plotly\ncharts, then hover / zoom / click\n\n\nDT\nsearchable, sortable tables\n\n\nbrand.yml\none style file for colors and fonts",
+    "crumbs": [
+      "Step 1: Intro slides"
+    ]
+  },
+  {
+    "objectID": "01_intro/01_intro-slides.html#sharing-a-finished-app",
+    "href": "01_intro/01_intro-slides.html#sharing-a-finished-app",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "Sharing a finished app",
+    "text": "Sharing a finished app\n\nYour own computer: click Run App. Only you can see it.\nshinyapps.io: free tier, publish from RStudio with one click.\nPosit Connect: if your institution runs one.\nShinylive: runs entirely in the browser, no server (some packages unsupported).",
+    "crumbs": [
+      "Step 1: Intro slides"
+    ]
+  },
+  {
+    "objectID": "01_intro/01_intro-slides.html#roadmap",
+    "href": "01_intro/01_intro-slides.html#roadmap",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "Roadmap",
+    "text": "Roadmap\n\n\n\n\n\n\n\nStep\nYou will…\n\n\n\n\n0. Setup\ninstall the packages\n\n\n1. Intro\n(you are here)\n\n\n2. First app\nrun a ~60-line app and change it five ways\n\n\n3. Advanced dashboard\nexplore filters, linked charts, value boxes, tabs, downloads\n\n\n4. Style guide\nrestyle everything by editing one file\n\n\n5. Build your own with AI\nuse a prompt template to build a dashboard from your data",
+    "crumbs": [
+      "Step 1: Intro slides"
+    ]
+  },
+  {
+    "objectID": "01_intro/01_intro-slides.html#where-ai-fits",
+    "href": "01_intro/01_intro-slides.html#where-ai-fits",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "Where AI fits",
+    "text": "Where AI fits\nAI coding assistants are good at writing Shiny code if you tell them enough:\n\nwhat your data looks like\nwho the dashboard is for and what questions it answers\nwhich patterns and style to follow (this repo gives you both)\n\nYou still need to run it, read it, and check the numbers. Steps 2–4 give you enough Shiny to do that.",
+    "crumbs": [
+      "Step 1: Intro slides"
+    ]
+  },
+  {
+    "objectID": "01_intro/01_intro-slides.html#lets-start",
+    "href": "01_intro/01_intro-slides.html#lets-start",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "Let’s start",
+    "text": "Let’s start\nOpen Step 2: Your first Shiny app.",
+    "crumbs": [
+      "Step 1: Intro slides"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "",
+    "text": "By the end you will have built, styled and checked an interactive dashboard from your own data.\nYou need: basic R (reading a CSV, dplyr::filter(), a simple ggplot()), R 4.4+, and RStudio. No web development experience.\nTime: about 3 hours, plus time with your own data.",
+    "crumbs": [
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "index.html#the-steps",
+    "href": "index.html#the-steps",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "The steps",
+    "text": "The steps\n\n\n\nStep\nWhat you’ll do\nTime\n\n\n\n\n0. Setup\nInstall the packages and check that everything works\n15 min\n\n\n1. Intro slides\nWhat dashboards are for, and how Shiny works\n15 min\n\n\n2. Your first Shiny app\nRun a small app, then change it five ways\n30 min\n\n\n3. A more advanced dashboard\nFilters, linked charts, value boxes, tabs, downloads\n30 min\n\n\n4. Customize the style guide\nRestyle everything by editing one file\n15 min\n\n\n5. Build your own with AI\nUse a prompt template to build a dashboard from your data\n1–2 hrs",
+    "crumbs": [
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "index.html#whats-in-the-project-folder",
+    "href": "index.html#whats-in-the-project-folder",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "What’s in the project folder",
+    "text": "What’s in the project folder\ndata/raw/                     the example data (Gapminder); put your own CSV here too\n01_intro/                     intro slides\n02_first-app/                 a small, heavily commented app + guide\n03_advanced-dashboard/        a fuller dashboard (app.R, R/plots.R) + guide\nstyle-guide/                  _brand.yml (colors, fonts) + chart helpers + guide\n04_build-your-own-with-ai/    prompting guide, prompt template, filled-in example\nsetup/                        setup instructions and a check script",
+    "crumbs": [
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "index.html#about-the-data",
+    "href": "index.html#about-the-data",
+    "title": "Visualization Dashboards with R Shiny",
+    "section": "About the data",
+    "text": "About the data\nThe examples use Gapminder data: life expectancy, population and GDP per person for 142 countries, every five years from 1952 to 2007. It is distributed in the gapminder R package.",
+    "crumbs": [
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "setup/setup.html#table-of-contents",
+    "href": "setup/setup.html#table-of-contents",
+    "title": "Step 0: Setup",
+    "section": "Table of Contents",
+    "text": "Table of Contents\n\nInstalling R and RStudio\nDownloading Course Materials\nSetting Up the R Environment\nVerifying Your Setup\nTroubleshooting",
+    "crumbs": [
+      "Step 0: Setup"
+    ]
+  },
+  {
+    "objectID": "setup/setup.html#installing-r-and-rstudio",
+    "href": "setup/setup.html#installing-r-and-rstudio",
+    "title": "Step 0: Setup",
+    "section": "Installing R and RStudio",
+    "text": "Installing R and RStudio\n\nInstall R\n\nGo to https://posit.co/download/rstudio-desktop/\nSelect Download and Install R\nClick on the link for your operating system (Windows, Mac, or Linux)\nDownload and install the latest version (4.0 or higher)\n\nWindows users: Download “base” R\nMac users: Choose the appropriate .pkg file for your chip (Intel or Apple Silicon)\nLinux users: Follow distribution-specific instructions\n\n\nInstall RStudio (Recommended)\n\nGo to https://posit.co/download/rstudio-desktop/\nDownload RStudio Desktop (free version)\nInstall using the downloaded installer\n\nAlternative: You can use other R interfaces, but course instructions assume RStudio.",
+    "crumbs": [
+      "Step 0: Setup"
+    ]
+  },
+  {
+    "objectID": "setup/setup.html#downloading-course-materials",
+    "href": "setup/setup.html#downloading-course-materials",
+    "title": "Step 0: Setup",
+    "section": "Downloading Course Materials",
+    "text": "Downloading Course Materials\n\nOption 1: Download as ZIP\nThis method is recommended for newer programmers not yet familiar with git and Github and for any users who only needs a static copy of the repository.\n\nopen the Github course repository.\nClick the green “Code” button on the repository page\nSelect “Download ZIP”\nExtract the ZIP file to a memorable location (e.g., ~/Documents/R-Courses/)\nImportant: To get updates, you’ll need to re-download\n\n\n\nOption 2: Using Git (Advanced)\n*This method is recommended for users familiar with git and Github, have git installed, have a Github account, and who wish to create a dynamic copy (“clone”) of the repository. A clone allows you to update your local repo when its online counterpart as been updated (using the pull command in git). It also allows you to push any changes you made locally back up to the remote repository, but only if the repository administrator has given you these privileges.*\nIf you have Git installed:\n\nopen the Github course repository.\nIf you have an SSH key set up for your Github account: Select the Green Code Button –&gt; SSH –&gt; copy the SSH URL\nIf you do not have an SSH key set up for your Github account: Select the Green Code Button –&gt; HTTPS –&gt; copy the HTTPS URL\nIn Git Bash, navigate to a memorable folder where you want to clone the course repository (i.e. ~/Documents/R-Courses/). Then type in the following (using the REPOSITORY SSH or HTTPS URL you copied in the previous steps.\n\nIn a terminal:\ngit clone [REPOSITORY-URL]\ncd [repository-name]\nTo update materials throughout the course:\n\ngit pull origin main",
+    "crumbs": [
+      "Step 0: Setup"
+    ]
+  },
+  {
+    "objectID": "setup/setup.html#setting-up-the-r-environment",
+    "href": "setup/setup.html#setting-up-the-r-environment",
+    "title": "Step 0: Setup",
+    "section": "Setting Up the R Environment",
+    "text": "Setting Up the R Environment\nThis repository uses renv for package management, ensuring everyone has the same package versions.\n\nStep 1: Open the Project\nDouble-click the building-shiny-apps.Rproj file to open the project in RStudio.\n\n\nStep 2: Install renv\nIf prompted to install renv, click “Yes” or run:\n\ninstall.packages(\"renv\")\n\n\n\nStep 3: Initiate renv and load packages\nTo initiate a virtual environment for your project, you have two options, depending if:\n\nyou are working with a new project OR you are working with an existing project with no renv.lock. Follow Step 3A below to initiate a new renv virtual environment.\nYou are working with an existing project containing a list of dependencies for the project in a renv.lock file found in the project’s root directory. Follow Step 3B below.\n\nThere is a third possibility. You may find yourself working with an existing project that does have a list of dependencies, but store in an alternate format (i.e. using the now deprecated R package packrat). If that’s the case you will have to search online for a solution. If you are working with a packrat project, for example, the renv webpage contains instructions for converting a packrat project to a renv project.\n\nStep 3A: Initiate a new renv virtual environment for your project.\nIf you are creating a new project or working with an existing project with no renv.lock file found in the project root directory, you will need to initiate a new virtual environment for this project, by running the following in the R console:\n{renv::init()}\n\n\n3B: Load packages saved in existing renv.lock file\nIf you are working with an existing project containing a list of project dependencies in a renv.lock file (located in the project’s root directory). In the R console, run:\n{renv::restore()}\nThis will install all required packages. This may take 10-30 minutes depending on your system and internet connection.\nType y when prompted to proceed.\n\n\n\nStep 4: Install a new R package to your virtual environment\nFor renv, you can still install packages the traditional way, using install.packages(\"package-name\"). However, it is recommended that you use renv::install() to install packages. You can run the code cell below or run it in the R console (note: when installing packages, frequently the console will prompt you to confirm if you want to proceed, so even if you install from a notebook or script you may want to check to console to see if an unanswered prompt is holding your code up).\n\nrenv::install(\"here\")\n\n\n\nStep 5: Review a list of installed packages\nTo output a list of installed packages, uncomment out and run the code below:\n\n# installed.packages()\n\n\n\nStep 6: Updating your renv.lock file\nAs you add new packages to your local virtual environment, periodically you’ll want to update the renv.lock file so that includes the latest and most complete list of all installed packages and their versions. You can check to see if the renv library (where packages are installed, found in renv/library ) and the renv lockfile (renv.lock) are in sync.\n\nrenv::status()\n\nIf they are not, you can update the lockfile with:\n\nrenv::snapshot()\n\nOn the other hand, if you are importing a project from someone or somewhere else, you can install all dependencies listed in the lockfile to the library using renv::restore(). Review the renv documentation for more information.",
+    "crumbs": [
+      "Step 0: Setup"
+    ]
+  },
+  {
+    "objectID": "setup/setup.html#test-the-setup",
+    "href": "setup/setup.html#test-the-setup",
+    "title": "Step 0: Setup",
+    "section": "Test the Setup",
+    "text": "Test the Setup\nRun the setup verification script:\n\nsource(\"setup/scripts/00_setup.R\")\n\nIf you see “✓ All required packages are installed!” you’re ready to go!",
+    "crumbs": [
+      "Step 0: Setup"
+    ]
+  },
+  {
+    "objectID": "setup/setup.html#verifying-your-setup",
+    "href": "setup/setup.html#verifying-your-setup",
+    "title": "Step 0: Setup",
+    "section": "Verifying Your Setup",
+    "text": "Verifying Your Setup\nRun this code in your R console to verify everything is working:\n\n# Check R version\nR.version.string\n\n# Check if key packages load\nrequired_packages &lt;- c(\"shiny\", \"bslib\", \"dplyr\", \"ggplot2\", \"plotly\", \"DT\", \"here\")\nsapply(required_packages, require, character.only = TRUE)\n\n# Test plot generation\nlibrary(ggplot2)\nggplot(mtcars, aes(x = mpg, y = wt)) +\n  geom_point() +\n  labs(title = \"Test Plot - If you see this, ggplot2 works!\")",
+    "crumbs": [
+      "Step 0: Setup"
+    ]
+  },
+  {
+    "objectID": "setup/setup.html#troubleshooting",
+    "href": "setup/setup.html#troubleshooting",
+    "title": "Step 0: Setup",
+    "section": "Troubleshooting",
+    "text": "Troubleshooting\n\nIssue: “renv::restore() fails with compilation errors”\n\nSolution 1: Install binary packages instead of compiling from source\n\n# On Mac/Linux, when prompted about installing from source, choose \"No\"\n# Or set this option:\noptions(install.packages.check.source = \"no\")\nrenv::restore()\n\n\n\nSolution 2: Install system dependencies (Linux users)\nOn Ubuntu/Debian:\n\nsudo apt-get install libxml2-dev libcurl4-openssl-dev libssl-dev\n\n\n\n\nIssue: “Cannot open file ‘data/raw/myfile.csv’”\n\nSolution: Always use the here package for file paths\n\nlibrary(here)\ndata &lt;- read.csv(here(\"data\", \"raw\", \"myfile.csv\"))\n\nUsing setwd() is not recommended: it ties your code to the folder layout of one computer, so it breaks as soon as someone else (or you, on another machine) runs it. here() always starts from the project folder, wherever that is.\n\n\n\nIssue: “Package ‘X’ is not available for R version Y”\n\nSolution: Update R to the latest version, or use an older package version\n\n# Install specific older version\nrenv::install(\"package@version\")\n\n\n\n\nIssue: RStudio doesn’t recognize the project\n\nSolution: Ensure you opened the .Rproj file, not just a script\n\nClose RStudio\nNavigate to the repository folder\nDouble-click the .Rproj file\n\n\n\n\nIssue: Git clone fails\n\nSolution: Check your network connection, or try HTTPS instead of SSH\n\n# If SSH fails, try HTTPS\ngit clone https://github.com/username/repository.git\n\n\n\n\nStill Having Issues?\nContact your workshop instructor or Research Facilitation, Dartmouth Libraries. Include the output of sessionInfo() and the full error message.",
+    "crumbs": [
+      "Step 0: Setup"
+    ]
+  },
+  {
+    "objectID": "02_first-app/02_first-app-guide.html",
+    "href": "02_first-app/02_first-app-guide.html",
+    "title": "Step 2: Your first Shiny app",
+    "section": "",
+    "text": "Time: about 45 minutes · File: 02_first-app/app.R",
+    "crumbs": [
+      "Step 2: Your first Shiny app"
+    ]
+  },
+  {
+    "objectID": "02_first-app/02_first-app-guide.html#run-it",
+    "href": "02_first-app/02_first-app-guide.html#run-it",
+    "title": "Step 2: Your first Shiny app",
+    "section": "Run it",
+    "text": "Run it\n\nOpen the project in RStudio (double-click building-shiny-apps.Rproj).\nOpen 02_first-app/app.R.\nClick Run App at the top right of the editor. (Or type shiny::runApp(\"02_first-app\") in the Console.)\n\nA window opens with a sidebar and a chart. Change the continent or year and the chart updates. To stop the app, close the window or press Esc in the Console.",
+    "crumbs": [
+      "Step 2: Your first Shiny app"
+    ]
+  },
+  {
+    "objectID": "02_first-app/02_first-app-guide.html#how-it-fits-together",
+    "href": "02_first-app/02_first-app-guide.html#how-it-fits-together",
+    "title": "Step 2: Your first Shiny app",
+    "section": "How it fits together",
+    "text": "How it fits together\nOpen app.R and read it top to bottom. The comments explain each part. The big idea is the flow from inputs to outputs:\n\n\n\n\n\nflowchart LR\n  A[\"input$continent\"] --&gt; C[\"filtered_data()&lt;br/&gt;(reactive)\"]\n  B[\"input$year\"] --&gt; C\n  C --&gt; D[\"output$scatter&lt;br/&gt;(renderPlot)\"]\n\n\n\n\n\n\n\nInputs (in the UI) have an ID, like \"continent\". The server reads them as input$continent.\nA reactive (filtered_data()) recalculates by itself whenever an input it uses changes.\nAn output (output$scatter) is filled by a render*() function and shown in a matching *Output() slot in the UI.\n\nYou never tell Shiny “redraw now”. It tracks which outputs depend on which inputs and updates only what changed. This is called reactivity.",
+    "crumbs": [
+      "Step 2: Your first Shiny app"
+    ]
+  },
+  {
+    "objectID": "02_first-app/02_first-app-guide.html#change-the-app-demos-and-exercises",
+    "href": "02_first-app/02_first-app-guide.html#change-the-app-demos-and-exercises",
+    "title": "Step 2: Your first Shiny app",
+    "section": "Change the app: demos and exercises",
+    "text": "Change the app: demos and exercises\nThere are five rounds. Each one has two parts:\n\nDemo: the code for one change, with what each part does. Copy it into app.R.\nYour turn: use the same function for a slightly different job. Try it yourself first. The solution is hidden until you click it.\n\nDo the rounds in order. Each one builds on the app as you left it. After each change, save and click Run App again (or Reload App).\n\n\n\n\n\n\nTip\n\n\n\nIf the app shows an error, read the Console. The message usually names the line. The most common mistake is a missing or extra comma between UI elements: items inside sidebar(...) or page_sidebar(...) are separated by commas, and the last one has none.\n\n\n\n1. Settings at the top of the script\n\nDemo: change the title and default year\nNear the top of app.R, change two settings:\napp_title    &lt;- \"Wealth and Health Around the World\"\ndefault_year &lt;- 1952\n\n\n\n\n\n\n\nPart\nWhat it does\n\n\n\n\napp_title &lt;- ...\nStores the text shown at the top of the page. The UI uses it in page_sidebar(title = app_title).\n\n\ndefault_year &lt;- ...\nStores the year the slider starts on. The UI uses it in sliderInput(value = default_year).\n\n\n\nWhy settings live at the top: things you may want to change belong in one place, not buried in the code. You change the value once and every place that uses it follows.\n\n\nYour turn: a default continent\nThe continent dropdown always starts on Africa (the first in alphabetical order). Add a setting called default_continent at the top of the script and make the dropdown start on that continent instead.\nHint: selectInput() has an argument selected = that sets the starting choice.\n\n\n\n\n\n\nNoteSolution\n\n\n\n\n\nAt the top, with the other settings:\ndefault_continent &lt;- \"Europe\"\nIn the UI, add selected = to the dropdown:\nselectInput(\"continent\", \"Continent\", choices = continents,\n            selected = default_continent),\n\n\n\n\n\n\n2. Dropdowns with selectInput()\n\nDemo: let the user pick what goes on the y-axis\nStep 1, in the UI. Inside sidebar(...), put a comma after the sliderInput(...) and add:\nselectInput(\"y_var\", \"Y axis\",\n            choices = c(\"Life expectancy\" = \"lifeExp\", \"Population\" = \"pop\"))\n\n\n\n\n\n\n\nPart\nWhat it does\n\n\n\n\nselectInput()\nCreates a dropdown menu.\n\n\n\"y_var\"\nThe input’s ID. The server reads the choice as input$y_var.\n\n\n\"Y axis\"\nThe label shown above the dropdown.\n\n\nchoices = c(\"Life expectancy\" = \"lifeExp\", ...)\nThe options. Left of = is what the user sees; right of = is the value the server gets (here, a column name).\n\n\n\nStep 2, in the server. In renderPlot(), change the aes() and labs() lines:\nggplot(filtered_data(), aes(x = gdpPercap, y = .data[[input$y_var]])) +\nlabs(x = \"GDP per person (US$, log scale)\", y = input$y_var) +\n\n\n\n\n\n\n\nPart\nWhat it does\n\n\n\n\ninput$y_var\nThe value the user picked, e.g. \"lifeExp\". It’s a piece of text, not a column.\n\n\n.data[[input$y_var]]\nTells ggplot2 “use the column whose name is stored in input$y_var”. You need this whenever a column name comes from an input.\n\n\n\n\n\nYour turn: choose several continents at once\nChange the continent dropdown so the user can select more than one continent.\nHints:\n\nselectInput() has an argument multiple = TRUE.\nWith several continents chosen, input$continent holds several values, so continent == input$continent no longer works in filter(). Use %in% instead, which means “is one of”.\n\n\n\n\n\n\n\nNoteSolution\n\n\n\n\n\nIn the UI:\nselectInput(\"continent\", \"Continent\", choices = continents,\n            selected = default_continent, multiple = TRUE),\nIn the server, inside filtered_data &lt;- reactive({ ... }):\nfilter(continent %in% input$continent, year == input$year)\nYou can now click in the box to add continents, and click a continent and press Delete to remove it.\n\n\n\n\n\n\n3. Checkboxes with checkboxInput()\n\nDemo: switch the log scale on and off\nStep 1, in the UI. Add to the sidebar (remember the comma before it):\ncheckboxInput(\"log_x\", \"Log scale for GDP\", value = TRUE)\n\n\n\n\n\n\n\nPart\nWhat it does\n\n\n\n\ncheckboxInput()\nCreates a single tick box.\n\n\n\"log_x\"\nThe ID. The server reads it as input$log_x, which is TRUE (ticked) or FALSE.\n\n\nvalue = TRUE\nStarts ticked.\n\n\n\nStep 2, in the server. To add a piece to the chart only sometimes, build the chart in steps. Make three edits inside renderPlot({ ... }):\n\nStart the chart with p &lt;-, so it is saved under the name p:\np &lt;- ggplot(filtered_data(), aes(x = gdpPercap, y = .data[[input$y_var]])) +\nDelete the scale_x_log10(...) line.\nAt the end, just before the closing }), add:\nif (input$log_x) p &lt;- p + scale_x_log10(labels = scales::label_dollar(accuracy = 1))\np\n\n\n\n\n\n\n\n\nPart\nWhat it does\n\n\n\n\np &lt;- ggplot(...) + ...\nSaves the chart instead of showing it right away.\n\n\nif (input$log_x) p &lt;- p + ...\nIf the box is ticked, add the log scale to the chart. If not, skip it.\n\n\np\nThe last line of renderPlot() is what gets drawn, so we end with the finished chart.\n\n\n\nIf you untick the box, the x-axis label still says “log scale”. Change it to \"GDP per person (US$)\" if that bothers you.\n\n\nYour turn: an optional trend line\nAdd a second checkbox, Show trend line, that starts unticked. When it is ticked, add a straight trend line to the chart.\nHints: the ggplot2 layer geom_smooth(method = \"lm\", se = FALSE) draws a straight trend line. Use the same if (...) p &lt;- p + ... pattern.\n\n\n\n\n\n\nNoteSolution\n\n\n\n\n\nIn the sidebar:\ncheckboxInput(\"show_trend\", \"Show trend line\", value = FALSE)\nIn renderPlot(), before the final p:\nif (input$show_trend) p &lt;- p + geom_smooth(method = \"lm\", se = FALSE)\nmethod = \"lm\" means a straight line (“linear model”). se = FALSE hides the gray uncertainty band. The Console may print `geom_smooth()` using formula = 'y ~ x'. That’s just information, not an error.\n\n\n\n\n\n\n4. A second output: tables with tableOutput() and renderTable()\n\nDemo: a table of the top 10 countries\nEvery output needs two pieces: an empty slot in the UI and code in the server that fills it. They are linked by the same ID.\nStep 1, in the UI. After the first card(...), add a comma and a second card:\ncard(\n  card_header(\"Top 10 by life expectancy\"),\n  tableOutput(\"top_table\")\n)\nStep 2, in the server. Add, below the output$scatter &lt;- renderPlot({ ... }) block:\noutput$top_table &lt;- renderTable({\n  filtered_data() |&gt;\n    arrange(desc(lifeExp)) |&gt;\n    head(10) |&gt;\n    select(country, lifeExp, gdpPercap)\n})\n\n\n\n\n\n\n\nPart\nWhat it does\n\n\n\n\ncard(), card_header()\nA box with a title, to hold the table.\n\n\ntableOutput(\"top_table\")\nAn empty slot for a table, with the ID \"top_table\".\n\n\noutput$top_table &lt;- renderTable({ ... })\nFills that slot. The ID after output$ must match the one in tableOutput().\n\n\narrange(desc(lifeExp)), head(10), select(...)\nOrdinary dplyr: sort from highest to lowest, keep 10 rows, keep 3 columns.\n\n\n\nBoth outputs use the same filtered_data(). The filtering runs once and both share the result. Any R code that returns a data frame can go inside renderTable().\n\n\nYour turn: the 5 lowest-income countries\nAdd a third card with a table of the 5 countries with the lowest GDP per person, showing country and GDP per person.\nHint: the same two pieces, with a new ID (e.g. \"low_gdp_table\"). To sort from lowest to highest, use arrange(gdpPercap) without desc().\n\n\n\n\n\n\nNoteSolution\n\n\n\n\n\nIn the UI, after the second card (with a comma):\ncard(\n  card_header(\"Lowest GDP per person\"),\n  tableOutput(\"low_gdp_table\")\n)\nIn the server:\noutput$low_gdp_table &lt;- renderTable({\n  filtered_data() |&gt;\n    arrange(gdpPercap) |&gt;\n    head(5) |&gt;\n    select(country, gdpPercap)\n})\n\n\n\n\n\n\n5. Applying the style guide\n\nDemo: the tutorial’s colors and fonts\nThree small changes connect the app to the style guide in style-guide/. (You’ll learn to customize it in Step 4.)\nStep 1, in the Setup section, below the library() lines, load the chart helpers:\nsource(here(\"style-guide\", \"brand_helpers.R\"))\nStep 2, in the UI, add a theme line to page_sidebar():\nui &lt;- page_sidebar(\n  title = app_title,\n  theme = bs_theme(brand = here(\"style-guide\", \"_brand.yml\")),\nStep 3, in the chart, swap the hard-coded color and theme for the brand ones. Change color = \"steelblue\" to color = brand_color(\"primary\") and theme_minimal(base_size = 14) to theme_brand().\n\n\n\n\n\n\n\nPart\nWhat it does\n\n\n\n\nsource(...)\nRuns brand_helpers.R, which defines brand_color() and theme_brand().\n\n\nbs_theme(brand = ...)\nStyles the whole page (sidebar, sliders, fonts) from _brand.yml.\n\n\nbrand_color(\"primary\")\nLooks up a color by name in _brand.yml and returns its hex code, e.g. \"#00693E\".\n\n\ntheme_brand()\nA ggplot2 theme using the style guide’s text color and a clean grid.\n\n\n\n\n\nYour turn: a brand-colored average line\nDraw a dashed horizontal line at the average of whatever is on the y-axis, colored with the style guide’s chart_1 color.\nHints:\n\ngeom_hline(yintercept = ..., linetype = \"dashed\", color = ...) draws a horizontal line.\nThe values on the y-axis are filtered_data()[[input$y_var]], and mean() gives their average.\nUse brand_color() with the name \"chart_1\".\n\n\n\n\n\n\n\nNoteSolution\n\n\n\n\n\nIn renderPlot(), before the final p:\np &lt;- p + geom_hline(yintercept = mean(filtered_data()[[input$y_var]]),\n                    linetype = \"dashed\", color = brand_color(\"chart_1\"))\nSwitch the y-axis between life expectancy and population: the line moves to the new average. Change the year or continent: it moves again. That’s reactivity at work.",
+    "crumbs": [
+      "Step 2: Your first Shiny app"
+    ]
+  },
+  {
+    "objectID": "02_first-app/02_first-app-guide.html#what-you-learned",
+    "href": "02_first-app/02_first-app-guide.html#what-you-learned",
+    "title": "Step 2: Your first Shiny app",
+    "section": "What you learned",
+    "text": "What you learned\n\nA Shiny app = UI + server + shinyApp().\nInputs → reactives → outputs. Shiny updates only what depends on what changed.\nAdding an input = one function in the UI + reading input$&lt;ID&gt; in the server.\nAdding an output = an empty *Output() slot in the UI + a matching output$&lt;ID&gt; &lt;- render*() in the server.\n\nNext: Step 3: A more advanced dashboard",
+    "crumbs": [
+      "Step 2: Your first Shiny app"
+    ]
+  },
+  {
+    "objectID": "style-guide/style-guide.html",
+    "href": "style-guide/style-guide.html",
+    "title": "Step 4: Customize the style guide",
+    "section": "",
+    "text": "Time: about 15 minutes · Files: style-guide/_brand.yml and style-guide/brand_helpers.R",
+    "crumbs": [
+      "Step 4: Customize the style guide"
+    ]
+  },
+  {
+    "objectID": "style-guide/style-guide.html#whats-in-this-folder",
+    "href": "style-guide/style-guide.html#whats-in-this-folder",
+    "title": "Step 4: Customize the style guide",
+    "section": "What’s in this folder",
+    "text": "What’s in this folder\n\n\n\n\n\n\n\n\nFile\nWhat it does\nDo you edit it?\n\n\n\n\n_brand.yml\nColors, fonts and (optionally) a logo, in one plain-text file\nYes, this is the style guide\n\n\nbrand_helpers.R\nReads _brand.yml and makes charts match\nRarely\n\n\nstyle-guide.qmd\nThis page\nNo\n\n\n\n_brand.yml uses the brand.yml format, which Shiny and Quarto both understand. The same file styles both example apps and this website.",
+    "crumbs": [
+      "Step 4: Customize the style guide"
+    ]
+  },
+  {
+    "objectID": "style-guide/style-guide.html#how-it-is-applied",
+    "href": "style-guide/style-guide.html#how-it-is-applied",
+    "title": "Step 4: Customize the style guide",
+    "section": "How it is applied",
+    "text": "How it is applied\nIn an app, two lines connect everything to the style guide:\nsource(here(\"style-guide\", \"brand_helpers.R\"))           # chart helpers\n\nui &lt;- page_sidebar(\n  theme = bs_theme(brand = here(\"style-guide\", \"_brand.yml\")),  # page colors + fonts\n  ...\nThen charts use the helpers:\n\n\n\n\n\n\n\nHelper\nUse it for\n\n\n\n\ntheme_brand()\n+ theme_brand() on any ggplot\n\n\nbrand_color(\"primary\")\none color by name, e.g. geom_point(color = brand_color(\"primary\"))\n\n\nbrand_palette(categories)\none fixed color per category, for scale_color_manual(values = ...)\n\n\nbrand_plotly(p)\nbrand fonts and hover style on a plotly chart",
+    "crumbs": [
+      "Step 4: Customize the style guide"
+    ]
+  },
+  {
+    "objectID": "style-guide/style-guide.html#the-current-palette",
+    "href": "style-guide/style-guide.html#the-current-palette",
+    "title": "Step 4: Customize the style guide",
+    "section": "The current palette",
+    "text": "The current palette\nThis preview is drawn from _brand.yml each time the site is built:",
+    "crumbs": [
+      "Step 4: Customize the style guide"
+    ]
+  },
+  {
+    "objectID": "style-guide/style-guide.html#try-it-restyle-the-dashboard-in-3-minutes",
+    "href": "style-guide/style-guide.html#try-it-restyle-the-dashboard-in-3-minutes",
+    "title": "Step 4: Customize the style guide",
+    "section": "Try it: restyle the dashboard in 3 minutes",
+    "text": "Try it: restyle the dashboard in 3 minutes\n\nOpen style-guide/_brand.yml.\nChange the main color. Find forest: \"#00693E\" and replace the code, e.g. with \"#1F4E79\" (navy). Any hex code works; pick one at htmlcolorcodes.com.\nChange the font. Replace Inter (all three places) with another Google Font, e.g. Lato or Merriweather.\nSave and re-run 03_advanced-dashboard/app.R. The sidebar, buttons, tabs, value boxes and chart text all change.\n\nTo make a second theme without losing the first, copy _brand.yml to a new name (e.g. _brand-navy.yml) and change the file name in the bs_theme(brand = ...) line.",
+    "crumbs": [
+      "Step 4: Customize the style guide"
+    ]
+  },
+  {
+    "objectID": "style-guide/style-guide.html#tips-for-good-looking-readable-dashboards",
+    "href": "style-guide/style-guide.html#tips-for-good-looking-readable-dashboards",
+    "title": "Step 4: Customize the style guide",
+    "section": "Tips for good-looking, readable dashboards",
+    "text": "Tips for good-looking, readable dashboards\n\nOne main color. Use primary for interactive things (buttons, links, selected tabs). Keep everything else neutral.\nCheck contrast. Text must stand out from its background. Test pairs at webaim.org/resources/contrastchecker. Aim for at least 4.5 : 1.\nChart colors are for categories, not decoration. The five chart- colors were chosen to stay distinguishable for colorblind viewers. If you replace them, check the new set with a simulator such as Coblis.\nMore categories than colors? Group small ones into “Other” rather than adding many colors. brand_palette() stops with a clear message if you run out.\nAvoid font names with numbers (like “Source Sans 3”). Browsers ignore them in this setup and fall back to a default font.\n\nNext: Step 5: Build your own dashboard with AI",
+    "crumbs": [
+      "Step 4: Customize the style guide"
+    ]
+  }
+]
